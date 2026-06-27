@@ -1165,11 +1165,21 @@ const FX_SYMBOLS = {
 
 let fxRates = null;
 let fxLoaded = false;
+let commodityData = null;
+let commoditiesLoaded = false;
+
+const COMMODITY_API = "/api/market";
+const COMMODITY_CACHE_KEY = "helpora_commodity_rates";
+const COMMODITY_CACHE_TTL = 60 * 60 * 1000;
 
 function ensureMarketWatchLoaded() {
   if (!fxLoaded) {
     fxLoaded = true;
     fetchFxRates(false);
+  }
+  if (!commoditiesLoaded) {
+    commoditiesLoaded = true;
+    fetchCommodities(false);
   }
 }
 
@@ -1181,7 +1191,10 @@ function initMarketWatch() {
 
   if (!refreshBtn) return;
 
-  refreshBtn.addEventListener("click", () => fetchFxRates(true));
+  refreshBtn.addEventListener("click", () => {
+    fetchFxRates(true);
+    fetchCommodities(true);
+  });
   usdInput.addEventListener("input", updateFxConversion);
   currencySelect.addEventListener("change", updateFxConversion);
 
@@ -1340,6 +1353,154 @@ async function fetchFxRates(forceRefresh) {
     }
   } finally {
     setFxLoading(false);
+  }
+}
+
+function getCachedCommodities() {
+  try {
+    const raw = localStorage.getItem(COMMODITY_CACHE_KEY);
+    if (!raw) return null;
+    const cached = JSON.parse(raw);
+    if (!cached.data || !cached.timestamp) return null;
+    if (Date.now() - cached.timestamp > COMMODITY_CACHE_TTL) return null;
+    return cached.data;
+  } catch {
+    return null;
+  }
+}
+
+function setCachedCommodities(data) {
+  try {
+    localStorage.setItem(COMMODITY_CACHE_KEY, JSON.stringify({
+      data,
+      timestamp: Date.now(),
+    }));
+  } catch {
+    /* storage full or disabled */
+  }
+}
+
+function setCommodityStatus(type, message) {
+  const el = document.getElementById("commodityStatus");
+  if (!el) return;
+  el.hidden = !message;
+  el.className = "market-status commodity-status" + (type ? ` market-status-${type}` : "");
+  el.textContent = message || "";
+}
+
+function setCommodityLoading(loading) {
+  document.querySelectorAll(".mw-commodity-card").forEach((card) => {
+    card.classList.toggle("is-loading", loading);
+  });
+}
+
+function formatCommodityPrice(value) {
+  if (value == null || isNaN(value)) return "—";
+  return `$${value.toLocaleString("en-US", {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  })}`;
+}
+
+function formatCommodityUpdated(value) {
+  if (!value) return "—";
+  const parsed = new Date(value);
+  if (isNaN(parsed.getTime())) return value;
+  return parsed.toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" });
+}
+
+function updateCommodityDisplay(data) {
+  if (!data) return;
+
+  const items = [
+    { key: "gold", priceId: "goldPrice", metaId: "goldMeta", cardId: "commodityGold" },
+    { key: "silver", priceId: "silverPrice", metaId: "silverMeta", cardId: "commoditySilver" },
+    { key: "wti", priceId: "wtiPrice", metaId: "wtiMeta", cardId: "commodityWti" },
+    { key: "brent", priceId: "brentPrice", metaId: "brentMeta", cardId: "commodityBrent" },
+  ];
+
+  items.forEach(({ key, priceId, metaId, cardId }) => {
+    const item = data[key];
+    const priceEl = document.getElementById(priceId);
+    const metaEl = document.getElementById(metaId);
+    const cardEl = document.getElementById(cardId);
+
+    if (!priceEl || !metaEl || !cardEl) return;
+
+    if (item && item.price != null) {
+      priceEl.textContent = formatCommodityPrice(item.price);
+      metaEl.textContent = item.unit || metaEl.textContent;
+      cardEl.classList.add("has-data");
+      cardEl.classList.remove("is-error");
+    } else {
+      priceEl.textContent = "—";
+      cardEl.classList.remove("has-data");
+      cardEl.classList.add("is-error");
+    }
+  });
+
+  const updatedEl = document.getElementById("commodityUpdated");
+  if (updatedEl) {
+    const stamp = data.fetchedAt || data.gold?.updated || data.silver?.updated;
+    updatedEl.textContent = `Commodities last updated: ${formatCommodityUpdated(stamp)}`;
+  }
+
+  commodityData = data;
+  setCommodityStatus("", "");
+}
+
+async function fetchCommodities(forceRefresh) {
+  if (!forceRefresh) {
+    const cached = getCachedCommodities();
+    if (cached) {
+      updateCommodityDisplay(cached);
+      return;
+    }
+  }
+
+  setCommodityLoading(true);
+  setCommodityStatus("loading", "Fetching gold, silver, and oil prices…");
+
+  const url = forceRefresh ? `${COMMODITY_API}?refresh=1` : COMMODITY_API;
+
+  try {
+    const res = await fetch(url);
+    const data = await res.json();
+
+    if (!res.ok || data.error && !data.gold && !data.silver && !data.wti && !data.brent) {
+      throw new Error(data.error || "Commodity prices could not load.");
+    }
+
+    if (data.error && (data.gold || data.silver || data.wti || data.brent)) {
+      updateCommodityDisplay(data);
+      setCommodityStatus("warning", data.error);
+      return;
+    }
+
+    setCachedCommodities(data);
+    updateCommodityDisplay(data);
+  } catch (err) {
+    if (commodityData) {
+      setCommodityStatus("warning", "Could not refresh commodities. Showing last loaded values.");
+    } else {
+      const cached = getCachedCommodities();
+      if (cached) {
+        updateCommodityDisplay(cached);
+        setCommodityStatus("warning", "Live fetch failed. Showing cached commodity prices.");
+      } else {
+        setCommodityStatus(
+          "error",
+          err.message || "Commodity prices could not load. Please try again later."
+        );
+        document.getElementById("goldPrice").textContent = "—";
+        document.getElementById("silverPrice").textContent = "—";
+        document.getElementById("wtiPrice").textContent = "—";
+        document.getElementById("brentPrice").textContent = "—";
+        document.getElementById("commodityUpdated").textContent = "Commodities last updated: —";
+      }
+    }
+  } finally {
+    setCommodityLoading(false);
   }
 }
 

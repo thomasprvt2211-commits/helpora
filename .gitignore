@@ -11,3 +11,8 @@ desktop.ini
 
 # Logs
 *.log
+
+# Local env (API keys)
+.env
+.env.local
+.env*.local

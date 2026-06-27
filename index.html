@@ -387,30 +387,46 @@
 
               <div class="market-section">
                 <h4 class="market-section-title">Market Values</h4>
-                <p class="mw-market-note">Gold, silver, and oil live prices require a market data source. Currency rates are live.</p>
-                <div class="mw-commodity-grid">
-                  <div class="mw-commodity-card glass">
+                <p class="mw-market-note">Live gold and silver spot prices plus WTI and Brent oil from Alpha Vantage. Currency rates are live from Exchange Rate API.</p>
+                <div id="commodityStatus" class="market-status commodity-status" aria-live="polite" hidden></div>
+                <div class="mw-commodity-grid" id="commodityGrid">
+                  <div class="mw-commodity-card glass" id="commodityGold">
                     <span class="mw-commodity-icon" aria-hidden="true">🟡</span>
-                    <div>
+                    <div class="mw-commodity-body">
                       <h5>Gold</h5>
-                      <p class="mw-commodity-status">Needs live market API</p>
+                      <p class="mw-commodity-price" id="goldPrice">—</p>
+                      <p class="mw-commodity-meta" id="goldMeta">USD per troy oz</p>
                     </div>
                   </div>
-                  <div class="mw-commodity-card glass">
+                  <div class="mw-commodity-card glass" id="commoditySilver">
                     <span class="mw-commodity-icon" aria-hidden="true">⚪</span>
-                    <div>
+                    <div class="mw-commodity-body">
                       <h5>Silver</h5>
-                      <p class="mw-commodity-status">Needs live market API</p>
+                      <p class="mw-commodity-price" id="silverPrice">—</p>
+                      <p class="mw-commodity-meta" id="silverMeta">USD per troy oz</p>
                     </div>
                   </div>
-                  <div class="mw-commodity-card glass">
+                  <div class="mw-commodity-card glass" id="commodityWti">
                     <span class="mw-commodity-icon" aria-hidden="true">🛢️</span>
-                    <div>
-                      <h5>Oil</h5>
-                      <p class="mw-commodity-status">Needs live market API</p>
+                    <div class="mw-commodity-body">
+                      <h5>WTI Oil</h5>
+                      <p class="mw-commodity-price" id="wtiPrice">—</p>
+                      <p class="mw-commodity-meta" id="wtiMeta">USD per barrel</p>
+                    </div>
+                  </div>
+                  <div class="mw-commodity-card glass" id="commodityBrent">
+                    <span class="mw-commodity-icon" aria-hidden="true">🛢️</span>
+                    <div class="mw-commodity-body">
+                      <h5>Brent Oil</h5>
+                      <p class="mw-commodity-price" id="brentPrice">—</p>
+                      <p class="mw-commodity-meta" id="brentMeta">USD per barrel</p>
                     </div>
                   </div>
                 </div>
+                <p class="mw-updated mw-commodity-updated" id="commodityUpdated">Commodities last updated: —</p>
+                <p class="mw-attribution">
+                  Commodity data by <a href="https://www.alphavantage.co" target="_blank" rel="noopener noreferrer">Alpha Vantage</a>
+                </p>
               </div>
 
               <p class="mw-disclaimer">This tool is for general information only. Rates can change and may not match local exchange shops.</p>
