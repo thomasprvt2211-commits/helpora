@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Helpora offers free online tools for everyday life — text cleaner, study planner, unit converter, budget calculator, and image resizer. No login, no cost, works on any device.">
+  <meta name="keywords" content="free online tools, text cleaner, study planner, unit converter, budget calculator, image resizer">
+  <meta name="author" content="Helpora">
+  <meta property="og:title" content="Helpora — Free Tools for Everyday Life">
+  <meta property="og:description" content="Free browser tools for students, workers, and parents. No login required.">
+  <meta property="og:type" content="website">
+  <title>Helpora | Free Online Tools for Students, Workers &amp; Everyday Life</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <a href="#main-content" class="skip-link">Skip to content</a>
+
+  <!-- Navbar -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#hero" class="logo" aria-label="Helpora — back to top">
+        <span class="logo-icon" aria-hidden="true">H</span>
+        <span class="logo-text">Helpora</span>
+      </a>
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <a href="#tools">Tools</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#why">Why Helpora</a>
+        <a href="#tools" class="btn btn-primary btn-sm nav-cta-mobile">Explore Tools</a>
+      </nav>
+      <a href="#tools" class="btn btn-primary btn-sm nav-cta">Explore Tools</a>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main-content">
+
+    <!-- Hero -->
+    <section class="hero" id="hero" aria-label="Introduction">
+      <div class="hero-bg"></div>
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <span class="badge">100% free · No login needed</span>
+          <h1>Free tools that make everyday life easier.</h1>
+          <p class="hero-sub">
+            Helpora gives students, workers, parents, and everyone else simple,
+            powerful tools — right in your browser. No accounts. No hassle.
+          </p>
+          <div class="hero-actions">
+            <a href="#tools" class="btn btn-primary btn-lg">Explore Tools</a>
+            <a href="#how-it-works" class="btn btn-ghost btn-lg">See How It Works</a>
+          </div>
+        </div>
+        <div class="hero-card glass">
+          <p class="hero-card-label">Included tools</p>
+          <ul class="hero-tool-list">
+            <li><span class="tool-dot"></span> Text Cleaner</li>
+            <li><span class="tool-dot"></span> Study Planner</li>
+            <li><span class="tool-dot"></span> Unit Converter</li>
+            <li><span class="tool-dot"></span> Budget Calculator</li>
+            <li><span class="tool-dot"></span> Image Resizer</li>
+          </ul>
+          <div class="hero-card-footer">
+            <span class="stat">5 tools</span>
+            <span class="stat-divider">·</span>
+            <span class="stat">Always free</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tools -->
+    <section class="section tools-section" id="tools">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Tools</span>
+          <h2>Everything you need, one place</h2>
+          <p>Pick a tool below and get instant results. No sign-up required.</p>
+        </div>
+
+        <div class="tools-layout">
+          <!-- Tool selector cards -->
+          <div class="tool-cards" id="toolCards" role="tablist" aria-label="Select a tool">
+            <button class="tool-card active" type="button" role="tab" aria-selected="true" aria-controls="text-cleaner" data-tool="text-cleaner" id="tab-text-cleaner">
+              <span class="tool-card-icon" aria-hidden="true">✦</span>
+              <span class="tool-card-name">Text Cleaner</span>
+              <span class="tool-card-desc">Clean and format text</span>
+            </button>
+            <button class="tool-card" type="button" role="tab" aria-selected="false" aria-controls="study-planner" data-tool="study-planner" id="tab-study-planner">
+              <span class="tool-card-icon" aria-hidden="true">◈</span>
+              <span class="tool-card-name">Study Planner</span>
+              <span class="tool-card-desc">Build a study schedule</span>
+            </button>
+            <button class="tool-card" type="button" role="tab" aria-selected="false" aria-controls="unit-converter" data-tool="unit-converter" id="tab-unit-converter">
+              <span class="tool-card-icon" aria-hidden="true">⇄</span>
+              <span class="tool-card-name">Unit Converter</span>
+              <span class="tool-card-desc">Convert units instantly</span>
+            </button>
+            <button class="tool-card" type="button" role="tab" aria-selected="false" aria-controls="budget-calculator" data-tool="budget-calculator" id="tab-budget-calculator">
+              <span class="tool-card-icon" aria-hidden="true">◉</span>
+              <span class="tool-card-name">Budget Calculator</span>
+              <span class="tool-card-desc">Track income &amp; expenses</span>
+            </button>
+            <button class="tool-card" type="button" role="tab" aria-selected="false" aria-controls="image-resizer" data-tool="image-resizer" id="tab-image-resizer">
+              <span class="tool-card-icon" aria-hidden="true">▣</span>
+              <span class="tool-card-name">Image Resizer</span>
+              <span class="tool-card-desc">Resize images in-browser</span>
+            </button>
+          </div>
+
+          <!-- Tool panels -->
+          <div class="tool-panel glass" id="toolPanel" role="region" aria-live="polite" aria-label="Tool workspace">
+
+            <!-- Text Cleaner -->
+            <div class="tool-view active" id="text-cleaner" role="tabpanel" aria-labelledby="tab-text-cleaner">
+              <h3>Text Cleaner</h3>
+              <p class="tool-desc">Remove extra spaces, fix line breaks, and tidy up any text.</p>
+              <div class="field-group">
+                <label for="textInput">Your text</label>
+                <textarea id="textInput" rows="6" placeholder="Paste messy text here..." aria-describedby="textInputHint"></textarea>
+                <span id="textInputHint" class="field-hint">Paste copied text with extra spaces or broken lines.</span>
+              </div>
+              <div class="btn-row">
+                <button class="btn btn-primary" type="button" id="cleanTextBtn">Clean Text</button>
+                <button class="btn btn-secondary" type="button" id="copyTextBtn">Copy to Clipboard</button>
+                <button class="btn btn-ghost" type="button" id="clearTextBtn">Clear All</button>
+              </div>
+              <div class="field-group">
+                <label for="textOutput">Cleaned result</label>
+                <textarea id="textOutput" rows="6" readonly placeholder="Your cleaned text will appear here..." aria-label="Cleaned text result"></textarea>
+              </div>
+            </div>
+
+            <!-- Study Planner -->
+            <div class="tool-view" id="study-planner" role="tabpanel" aria-labelledby="tab-study-planner">
+              <h3>Study Planner</h3>
+              <p class="tool-desc">Enter your subjects and available hours to get a balanced study plan.</p>
+              <div class="field-row">
+                <div class="field-group">
+                  <label for="subjectsInput">Subjects (comma-separated)</label>
+                  <input type="text" id="subjectsInput" placeholder="Math, History, Biology" autocomplete="off">
+                </div>
+                <div class="field-group">
+                  <label for="hoursInput">Hours available today</label>
+                  <input type="number" id="hoursInput" min="1" max="24" value="4" placeholder="4">
+                </div>
+              </div>
+              <button class="btn btn-primary" type="button" id="generatePlanBtn">Generate Study Plan</button>
+              <div id="planResults" class="plan-results" aria-live="polite">
+                <div class="empty-state" id="planEmpty">
+                  <span class="empty-icon" aria-hidden="true">◈</span>
+                  <p><strong>No plan yet</strong></p>
+                  <p class="empty-sub">Add your subjects and hours, then click Generate Study Plan.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Unit Converter -->
+            <div class="tool-view" id="unit-converter" role="tabpanel" aria-labelledby="tab-unit-converter">
+              <h3>Unit Converter</h3>
+              <p class="tool-desc">Convert length, weight, and temperature units instantly.</p>
+              <div class="field-group">
+                <label for="convertType">Category</label>
+                <select id="convertType">
+                  <option value="length">Length (m ↔ ft)</option>
+                  <option value="weight">Weight (kg ↔ lb)</option>
+                  <option value="temp">Temperature (°C ↔ °F)</option>
+                </select>
+              </div>
+              <div class="field-row">
+                <div class="field-group">
+                  <label for="convertValue">Value</label>
+                  <input type="number" id="convertValue" placeholder="Enter a number" step="any">
+                </div>
+                <div class="field-group">
+                  <label for="convertDirection">Direction</label>
+                  <select id="convertDirection">
+                    <option value="forward">Metric → Imperial</option>
+                    <option value="reverse">Imperial → Metric</option>
+                  </select>
+                </div>
+              </div>
+              <button class="btn btn-primary" type="button" id="convertBtn">Convert Now</button>
+              <div class="result-box" id="convertResult" aria-live="polite">
+                <span class="result-label">Converted value</span>
+                <span class="result-value" id="convertResultValue">Enter a number above</span>
+              </div>
+            </div>
+
+            <!-- Budget Calculator -->
+            <div class="tool-view" id="budget-calculator" role="tabpanel" aria-labelledby="tab-budget-calculator">
+              <h3>Budget Calculator</h3>
+              <p class="tool-desc">Enter your monthly income and expenses to see what you have left.</p>
+              <div class="field-row">
+                <div class="field-group">
+                  <label for="incomeInput">Monthly income ($)</label>
+                  <input type="number" id="incomeInput" placeholder="3000" min="0">
+                </div>
+                <div class="field-group">
+                  <label for="expenseInput">Monthly expenses ($)</label>
+                  <input type="number" id="expenseInput" placeholder="2200" min="0">
+                </div>
+              </div>
+              <button class="btn btn-primary" type="button" id="calcBudgetBtn">Calculate Budget</button>
+              <div class="result-box budget-result" id="budgetResult" aria-live="polite">
+                <span class="result-label">Remaining balance</span>
+                <span class="result-value" id="budgetResultValue">—</span>
+                <p class="result-note" id="budgetNote">Enter your monthly income and expenses to see your balance.</p>
+              </div>
+            </div>
+
+            <!-- Image Resizer -->
+            <div class="tool-view" id="image-resizer" role="tabpanel" aria-labelledby="tab-image-resizer">
+              <h3>Image Resizer</h3>
+              <p class="tool-desc">Upload an image and resize it — processed entirely in your browser.</p>
+              <div class="upload-zone" id="uploadZone" role="button" tabindex="0" aria-label="Upload an image by clicking or dragging a file here">
+                <input type="file" id="imageInput" accept="image/*" hidden aria-label="Choose image file">
+                <span class="upload-icon" aria-hidden="true">▣</span>
+                <p>Drag &amp; drop an image, or <button type="button" class="link-btn" id="browseBtn">browse files</button></p>
+                <span class="upload-hint">PNG, JPG, GIF · Max 10 MB</span>
+                <p class="upload-status" id="uploadStatus" aria-live="polite"></p>
+              </div>
+              <div class="field-row">
+                <div class="field-group">
+                  <label for="resizeWidth">Width (px)</label>
+                  <input type="number" id="resizeWidth" value="800" min="1">
+                </div>
+                <div class="field-group">
+                  <label for="resizeHeight">Height (px)</label>
+                  <input type="number" id="resizeHeight" value="600" min="1">
+                </div>
+              </div>
+              <div class="btn-row">
+                <button class="btn btn-primary" type="button" id="resizeBtn" disabled>Apply Resize</button>
+                <button class="btn btn-secondary" type="button" id="downloadBtn" disabled>Download PNG</button>
+              </div>
+              <div class="canvas-wrap" id="canvasWrap" aria-label="Image preview area">
+                <canvas id="resizeCanvas" aria-label="Resized image preview"></canvas>
+                <p class="canvas-placeholder" id="canvasPlaceholder">Upload an image to see a preview here</p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="section how-section" id="how-it-works">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Simple</span>
+          <h2>How it works</h2>
+          <p>Three steps. No learning curve.</p>
+        </div>
+        <div class="steps-grid">
+          <div class="step-card glass">
+            <span class="step-num">01</span>
+            <h3>Choose a tool</h3>
+            <p>Pick from five free tools built for real everyday tasks.</p>
+          </div>
+          <div class="step-card glass">
+            <span class="step-num">02</span>
+            <h3>Enter your information</h3>
+            <p>Type, paste, or upload — whatever the tool needs from you.</p>
+          </div>
+          <div class="step-card glass">
+            <span class="step-num">03</span>
+            <h3>Get your result instantly</h3>
+            <p>See your output right away. Copy, download, or use it immediately.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why Helpora -->
+    <section class="section why-section" id="why">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Benefits</span>
+          <h2>Why people use Helpora</h2>
+          <p>Built for real people with real problems — not corporations.</p>
+        </div>
+        <div class="why-grid">
+          <div class="why-card">
+            <span class="why-icon">∞</span>
+            <h3>Free forever</h3>
+            <p>Every tool on Helpora is completely free. No trials, no paywalls.</p>
+          </div>
+          <div class="why-card">
+            <span class="why-icon">◎</span>
+            <h3>No login required</h3>
+            <p>Start using tools instantly. We don't need your email or password.</p>
+          </div>
+          <div class="why-card">
+            <span class="why-icon">⚡</span>
+            <h3>Fast and simple</h3>
+            <p>Clean interfaces, instant results. No clutter, no confusion.</p>
+          </div>
+          <div class="why-card">
+            <span class="why-icon">▢</span>
+            <h3>Works on any device</h3>
+            <p>Phone, tablet, or desktop — Helpora adapts to your screen.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="#hero" class="logo" aria-label="Helpora — back to top">
+          <span class="logo-icon" aria-hidden="true">H</span>
+          <span class="logo-text">Helpora</span>
+        </a>
+        <p>Free tools to make everyday life easier. Built for students, workers, parents, and everyone in between.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Navigate</h4>
+        <a href="#tools">Tools</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#why">Why Helpora</a>
+      </div>
+      <div class="footer-links">
+        <h4>Tools</h4>
+        <a href="#tools" data-tool-link="text-cleaner">Text Cleaner</a>
+        <a href="#tools" data-tool-link="study-planner">Study Planner</a>
+        <a href="#tools" data-tool-link="unit-converter">Unit Converter</a>
+        <a href="#tools" data-tool-link="budget-calculator">Budget Calculator</a>
+        <a href="#tools" data-tool-link="image-resizer">Image Resizer</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; 2026 Helpora. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
