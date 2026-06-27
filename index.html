@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Helpora offers free online tools for everyday life — text cleaner, study planner, unit converter, budget calculator, and image resizer. No login, no cost, works on any device.">
+  <meta name="description" content="Helpora offers free online tools for everyday life — text cleaner, study planner, unit converter, budget calculator, image resizer, and market watch. No login, no cost, works on any device.">
   <meta name="keywords" content="free online tools, text cleaner, study planner, unit converter, budget calculator, image resizer">
   <meta name="author" content="Helpora">
   <meta property="og:title" content="Helpora — Free Tools for Everyday Life">
@@ -28,8 +28,10 @@
       </a>
       <nav class="nav-links" id="navLinks" aria-label="Main navigation">
         <a href="#tools">Tools</a>
+        <a href="#about">About</a>
         <a href="#how-it-works">How It Works</a>
-        <a href="#why">Why Helpora</a>
+        <a href="#privacy">Privacy</a>
+        <a href="#contact">Contact</a>
         <a href="#tools" class="btn btn-primary btn-sm nav-cta-mobile">Explore Tools</a>
       </nav>
       <a href="#tools" class="btn btn-primary btn-sm nav-cta">Explore Tools</a>
@@ -65,9 +67,10 @@
             <li><span class="tool-dot"></span> Unit Converter</li>
             <li><span class="tool-dot"></span> Budget Calculator</li>
             <li><span class="tool-dot"></span> Image Resizer</li>
+            <li><span class="tool-dot"></span> Market Watch</li>
           </ul>
           <div class="hero-card-footer">
-            <span class="stat">5 tools</span>
+            <span class="stat">6 tools</span>
             <span class="stat-divider">·</span>
             <span class="stat">Always free</span>
           </div>
@@ -112,6 +115,11 @@
               <span class="tool-card-name">Image Resizer</span>
               <span class="tool-card-desc">Resize images in-browser</span>
             </button>
+            <button class="tool-card" type="button" role="tab" aria-selected="false" aria-controls="market-watch" data-tool="market-watch" id="tab-market-watch">
+              <span class="tool-card-icon" aria-hidden="true">$</span>
+              <span class="tool-card-name">Market Watch</span>
+              <span class="tool-card-desc">Live currency rates</span>
+            </button>
           </div>
 
           <!-- Tool panels -->
@@ -120,19 +128,27 @@
             <!-- Text Cleaner -->
             <div class="tool-view active" id="text-cleaner" role="tabpanel" aria-labelledby="tab-text-cleaner">
               <h3>Text Cleaner</h3>
-              <p class="tool-desc">Remove extra spaces, fix line breaks, and tidy up any text.</p>
+              <p class="tool-desc">Clean, format, and improve your text with one click.</p>
               <div class="field-group">
                 <label for="textInput">Your text</label>
                 <textarea id="textInput" rows="6" placeholder="Paste messy text here..." aria-describedby="textInputHint"></textarea>
-                <span id="textInputHint" class="field-hint">Paste copied text with extra spaces or broken lines.</span>
+                <span id="textInputHint" class="field-hint">Paste copied text with extra spaces, slang, or broken lines.</span>
+              </div>
+              <p class="btn-group-label">Transform</p>
+              <div class="btn-row btn-row-tools">
+                <button class="btn btn-primary btn-compact" type="button" id="fixSpacingBtn">Fix spacing</button>
+                <button class="btn btn-secondary btn-compact" type="button" id="uppercaseBtn">UPPERCASE</button>
+                <button class="btn btn-secondary btn-compact" type="button" id="lowercaseBtn">lowercase</button>
+                <button class="btn btn-secondary btn-compact" type="button" id="titleCaseBtn">Title Case</button>
+                <button class="btn btn-secondary btn-compact" type="button" id="shorterBtn">Make shorter</button>
+                <button class="btn btn-secondary btn-compact" type="button" id="professionalBtn">Make professional</button>
               </div>
               <div class="btn-row">
-                <button class="btn btn-primary" type="button" id="cleanTextBtn">Clean Text</button>
-                <button class="btn btn-secondary" type="button" id="copyTextBtn">Copy to Clipboard</button>
-                <button class="btn btn-ghost" type="button" id="clearTextBtn">Clear All</button>
+                <button class="btn btn-secondary" type="button" id="copyTextBtn">Copy result</button>
+                <button class="btn btn-ghost" type="button" id="clearTextBtn">Clear all</button>
               </div>
               <div class="field-group">
-                <label for="textOutput">Cleaned result</label>
+                <label for="textOutput">Result</label>
                 <textarea id="textOutput" rows="6" readonly placeholder="Your cleaned text will appear here..." aria-label="Cleaned text result"></textarea>
               </div>
             </div>
@@ -140,23 +156,35 @@
             <!-- Study Planner -->
             <div class="tool-view" id="study-planner" role="tabpanel" aria-labelledby="tab-study-planner">
               <h3>Study Planner</h3>
-              <p class="tool-desc">Enter your subjects and available hours to get a balanced study plan.</p>
+              <p class="tool-desc">Build a day-by-day study plan from today until your exam — with review days built in.</p>
               <div class="field-row">
                 <div class="field-group">
-                  <label for="subjectsInput">Subjects (comma-separated)</label>
-                  <input type="text" id="subjectsInput" placeholder="Math, History, Biology" autocomplete="off">
+                  <label for="examNameInput">Exam name</label>
+                  <input type="text" id="examNameInput" placeholder="Biology Final" autocomplete="off">
                 </div>
                 <div class="field-group">
-                  <label for="hoursInput">Hours available today</label>
-                  <input type="number" id="hoursInput" min="1" max="24" value="4" placeholder="4">
+                  <label for="examDateInput">Exam date</label>
+                  <input type="date" id="examDateInput">
                 </div>
               </div>
-              <button class="btn btn-primary" type="button" id="generatePlanBtn">Generate Study Plan</button>
+              <div class="field-group">
+                <label for="topicsInput">Chapters / topics</label>
+                <textarea id="topicsInput" rows="4" placeholder="Cell Biology&#10;Genetics&#10;Ecology&#10;Human Anatomy"></textarea>
+                <span class="field-hint">One topic per line (or comma-separated).</span>
+              </div>
+              <div class="field-group">
+                <label for="hoursPerDayInput">Hours per day</label>
+                <input type="number" id="hoursPerDayInput" min="0.5" max="12" step="0.5" value="2" placeholder="2">
+              </div>
+              <div class="btn-row">
+                <button class="btn btn-primary" type="button" id="generatePlanBtn">Generate Study Plan</button>
+                <button class="btn btn-secondary" type="button" id="copyPlanBtn" disabled>Copy plan</button>
+              </div>
               <div id="planResults" class="plan-results" aria-live="polite">
                 <div class="empty-state" id="planEmpty">
                   <span class="empty-icon" aria-hidden="true">◈</span>
                   <p><strong>No plan yet</strong></p>
-                  <p class="empty-sub">Add your subjects and hours, then click Generate Study Plan.</p>
+                  <p class="empty-sub">Enter your exam details and topics, then generate a day-by-day schedule.</p>
                 </div>
               </div>
             </div>
@@ -196,18 +224,36 @@
             <!-- Budget Calculator -->
             <div class="tool-view" id="budget-calculator" role="tabpanel" aria-labelledby="tab-budget-calculator">
               <h3>Budget Calculator</h3>
-              <p class="tool-desc">Enter your monthly income and expenses to see what you have left.</p>
+              <p class="tool-desc">Track your monthly income and expenses in your preferred currency.</p>
+              <div class="field-group">
+                <label for="currencySelect">Currency</label>
+                <select id="currencySelect">
+                  <option value="USD">USD — US Dollar ($)</option>
+                  <option value="EUR">EUR — Euro (€)</option>
+                  <option value="LBP">LBP — Lebanese Pound</option>
+                </select>
+              </div>
               <div class="field-row">
                 <div class="field-group">
-                  <label for="incomeInput">Monthly income ($)</label>
-                  <input type="number" id="incomeInput" placeholder="3000" min="0">
+                  <label for="incomeInput">Monthly income</label>
+                  <input type="number" id="incomeInput" placeholder="3000" min="0" step="any">
                 </div>
                 <div class="field-group">
-                  <label for="expenseInput">Monthly expenses ($)</label>
-                  <input type="number" id="expenseInput" placeholder="2200" min="0">
+                  <label for="expenseInput">Monthly expenses</label>
+                  <input type="number" id="expenseInput" placeholder="2200" min="0" step="any">
                 </div>
               </div>
               <button class="btn btn-primary" type="button" id="calcBudgetBtn">Calculate Budget</button>
+              <div class="budget-summary" id="budgetSummary">
+                <div class="budget-stat">
+                  <span class="budget-stat-label">Income</span>
+                  <span class="budget-stat-value" id="budgetIncome">—</span>
+                </div>
+                <div class="budget-stat">
+                  <span class="budget-stat-label">Expenses</span>
+                  <span class="budget-stat-value" id="budgetExpenses">—</span>
+                </div>
+              </div>
               <div class="result-box budget-result" id="budgetResult" aria-live="polite">
                 <span class="result-label">Remaining balance</span>
                 <span class="result-value" id="budgetResultValue">—</span>
@@ -219,11 +265,12 @@
             <div class="tool-view" id="image-resizer" role="tabpanel" aria-labelledby="tab-image-resizer">
               <h3>Image Resizer</h3>
               <p class="tool-desc">Upload an image and resize it — processed entirely in your browser.</p>
+              <p class="privacy-note"><span aria-hidden="true">🔒</span> Your image stays on your device. Helpora does not upload your files.</p>
               <div class="upload-zone" id="uploadZone" role="button" tabindex="0" aria-label="Upload an image by clicking or dragging a file here">
-                <input type="file" id="imageInput" accept="image/*" hidden aria-label="Choose image file">
+                <input type="file" id="imageInput" accept="image/png,image/jpeg,image/webp" hidden aria-label="Choose image file">
                 <span class="upload-icon" aria-hidden="true">▣</span>
                 <p>Drag &amp; drop an image, or <button type="button" class="link-btn" id="browseBtn">browse files</button></p>
-                <span class="upload-hint">PNG, JPG, GIF · Max 10 MB</span>
+                <span class="upload-hint">PNG, JPG, WebP · Max 10 MB</span>
                 <p class="upload-status" id="uploadStatus" aria-live="polite"></p>
               </div>
               <div class="field-row">
@@ -246,7 +293,151 @@
               </div>
             </div>
 
+            <!-- Market Watch -->
+            <div class="tool-view" id="market-watch" role="tabpanel" aria-labelledby="tab-market-watch">
+              <h3>Market Watch</h3>
+              <p class="tool-desc">Check live currency rates and explore market values — updated from open exchange data.</p>
+
+              <div id="marketStatus" class="market-status" aria-live="polite" hidden></div>
+
+              <div class="market-section">
+                <h4 class="market-section-title">Currency Rates</h4>
+
+                <div class="mw-hero-card glass" id="mwHeroCard">
+                  <span class="mw-card-icon" aria-hidden="true">$</span>
+                  <div class="mw-hero-body">
+                    <p class="mw-card-label">1 USD in Lebanese Pounds</p>
+                    <p class="mw-hero-value" id="lbpMainRate">—</p>
+                    <p class="mw-lebanon-note">Lebanon rates can vary between official and market rates.</p>
+                  </div>
+                  <div class="mw-loading-overlay" id="mwHeroLoading" hidden>
+                    <span class="mw-spinner" aria-hidden="true"></span>
+                    <span>Loading rates…</span>
+                  </div>
+                </div>
+
+                <div class="mw-quick-grid" id="mwQuickGrid">
+                  <div class="mw-rate-card glass">
+                    <span class="mw-rate-icon" aria-hidden="true">$</span>
+                    <span class="mw-rate-pair">USD → EUR</span>
+                    <span class="mw-rate-value" id="rateEUR">—</span>
+                  </div>
+                  <div class="mw-rate-card glass">
+                    <span class="mw-rate-icon" aria-hidden="true">$</span>
+                    <span class="mw-rate-pair">USD → GBP</span>
+                    <span class="mw-rate-value" id="rateGBP">—</span>
+                  </div>
+                  <div class="mw-rate-card glass">
+                    <span class="mw-rate-icon" aria-hidden="true">$</span>
+                    <span class="mw-rate-pair">USD → AED</span>
+                    <span class="mw-rate-value" id="rateAED">—</span>
+                  </div>
+                  <div class="mw-rate-card glass">
+                    <span class="mw-rate-icon" aria-hidden="true">$</span>
+                    <span class="mw-rate-pair">USD → SAR</span>
+                    <span class="mw-rate-value" id="rateSAR">—</span>
+                  </div>
+                  <div class="mw-rate-card glass">
+                    <span class="mw-rate-icon" aria-hidden="true">$</span>
+                    <span class="mw-rate-pair">USD → TRY</span>
+                    <span class="mw-rate-value" id="rateTRY">—</span>
+                  </div>
+                  <div class="mw-rate-card glass mw-rate-card-highlight">
+                    <span class="mw-rate-icon" aria-hidden="true">$</span>
+                    <span class="mw-rate-pair">USD → LBP</span>
+                    <span class="mw-rate-value" id="rateLBP">—</span>
+                  </div>
+                </div>
+
+                <div class="mw-converter glass">
+                  <p class="btn-group-label">Convert USD</p>
+                  <div class="field-row">
+                    <div class="field-group">
+                      <label for="usdAmountInput">Amount in USD</label>
+                      <input type="number" id="usdAmountInput" value="100" min="0" step="any" placeholder="100">
+                    </div>
+                    <div class="field-group">
+                      <label for="targetCurrencySelect">Convert to</label>
+                      <select id="targetCurrencySelect">
+                        <option value="LBP">LBP — Lebanese Pound</option>
+                        <option value="EUR">EUR — Euro</option>
+                        <option value="GBP">GBP — British Pound</option>
+                        <option value="AED">AED — UAE Dirham</option>
+                        <option value="SAR">SAR — Saudi Riyal</option>
+                        <option value="TRY">TRY — Turkish Lira</option>
+                        <option value="CAD">CAD — Canadian Dollar</option>
+                        <option value="AUD">AUD — Australian Dollar</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="result-box mw-convert-result" id="mwConvertResult">
+                    <span class="result-label">Converted amount</span>
+                    <span class="result-value" id="convertedAmount">—</span>
+                  </div>
+                </div>
+
+                <div class="mw-actions">
+                  <button class="btn btn-primary" type="button" id="refreshRatesBtn">Refresh rates</button>
+                  <p class="mw-updated" id="ratesUpdated">Last updated: —</p>
+                </div>
+                <p class="mw-attribution">
+                  Rates by <a href="https://www.exchangerate-api.com" target="_blank" rel="noopener noreferrer">Exchange Rate API</a>
+                </p>
+              </div>
+
+              <div class="market-section">
+                <h4 class="market-section-title">Market Values</h4>
+                <p class="mw-market-note">Gold, silver, and oil live prices require a market data source. Currency rates are live.</p>
+                <div class="mw-commodity-grid">
+                  <div class="mw-commodity-card glass">
+                    <span class="mw-commodity-icon" aria-hidden="true">🟡</span>
+                    <div>
+                      <h5>Gold</h5>
+                      <p class="mw-commodity-status">Needs live market API</p>
+                    </div>
+                  </div>
+                  <div class="mw-commodity-card glass">
+                    <span class="mw-commodity-icon" aria-hidden="true">⚪</span>
+                    <div>
+                      <h5>Silver</h5>
+                      <p class="mw-commodity-status">Needs live market API</p>
+                    </div>
+                  </div>
+                  <div class="mw-commodity-card glass">
+                    <span class="mw-commodity-icon" aria-hidden="true">🛢️</span>
+                    <div>
+                      <h5>Oil</h5>
+                      <p class="mw-commodity-status">Needs live market API</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <p class="mw-disclaimer">This tool is for general information only. Rates can change and may not match local exchange shops.</p>
+            </div>
+
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section class="section about-section" id="about">
+      <div class="container about-grid">
+        <div class="about-content">
+          <span class="section-tag">About</span>
+          <h2>What is Helpora?</h2>
+          <p>Helpora is a free online toolkit built for real everyday tasks. We help students prepare for exams, workers clean up documents, parents plan budgets, and anyone who needs quick, reliable tools without signing up.</p>
+          <p>Everything runs in your browser — fast, simple, and always free. No accounts, no paywalls, no complexity.</p>
+        </div>
+        <div class="about-card glass">
+          <h3>Built for everyone</h3>
+          <ul class="about-list">
+            <li><span class="tool-dot"></span> Students &amp; learners</li>
+            <li><span class="tool-dot"></span> Workers &amp; professionals</li>
+            <li><span class="tool-dot"></span> Parents &amp; families</li>
+            <li><span class="tool-dot"></span> Everyday users</li>
+          </ul>
         </div>
       </div>
     </section>
@@ -263,7 +454,7 @@
           <div class="step-card glass">
             <span class="step-num">01</span>
             <h3>Choose a tool</h3>
-            <p>Pick from five free tools built for real everyday tasks.</p>
+            <p>Pick from six free tools built for real everyday tasks.</p>
           </div>
           <div class="step-card glass">
             <span class="step-num">02</span>
@@ -312,6 +503,39 @@
       </div>
     </section>
 
+    <!-- Privacy -->
+    <section class="section privacy-section" id="privacy">
+      <div class="container">
+        <div class="privacy-banner glass">
+          <span class="privacy-icon" aria-hidden="true">🔒</span>
+          <div>
+            <h2>Private by design</h2>
+            <p>Your text and images are processed in your browser. Helpora does not upload your files.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="section contact-section" id="contact">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Contact</span>
+          <h2>Get in touch</h2>
+          <p>Questions, feedback, or ideas — we'd love to hear from you.</p>
+        </div>
+        <div class="contact-card glass">
+          <div class="contact-icon" aria-hidden="true">✉</div>
+          <h3>Email Helpora</h3>
+          <p class="contact-desc">For support, suggestions, or partnership inquiries.</p>
+          <p class="contact-email-label">Contact email</p>
+          <p class="contact-email">hello@helpora.com</p>
+          <a href="mailto:hello@helpora.com" class="btn btn-primary btn-lg">Send an Email</a>
+          <p class="contact-note">Replace <strong>hello@helpora.com</strong> with your real email when ready.</p>
+        </div>
+      </div>
+    </section>
+
   </main>
 
   <!-- Footer -->
@@ -327,8 +551,10 @@
       <div class="footer-links">
         <h4>Navigate</h4>
         <a href="#tools">Tools</a>
+        <a href="#about">About</a>
         <a href="#how-it-works">How It Works</a>
-        <a href="#why">Why Helpora</a>
+        <a href="#privacy">Privacy</a>
+        <a href="#contact">Contact</a>
       </div>
       <div class="footer-links">
         <h4>Tools</h4>
@@ -337,6 +563,7 @@
         <a href="#tools" data-tool-link="unit-converter">Unit Converter</a>
         <a href="#tools" data-tool-link="budget-calculator">Budget Calculator</a>
         <a href="#tools" data-tool-link="image-resizer">Image Resizer</a>
+        <a href="#tools" data-tool-link="market-watch">Market Watch</a>
       </div>
     </div>
     <div class="container footer-bottom">
