@@ -2,7 +2,7 @@
 
  * Helpora — Main JavaScript
 
- * Tool switching, navbar, and all six tools.
+ * Tool switching, navbar, and all eleven tools.
 
  */
 
@@ -25,6 +25,16 @@ document.addEventListener("DOMContentLoaded", () => {
   initImageResizer();
 
   initMarketWatch();
+
+  initQRGenerator();
+
+  initPasswordGenerator();
+
+  initLebanonCalculator();
+
+  initPercentageCalculator();
+
+  initTodoList();
 
   initFooterLinks();
 
@@ -187,6 +197,11 @@ function switchTool(toolId) {
   });
 
   if (toolId === "market-watch") ensureMarketWatchLoaded();
+
+  if (toolId === "lebanon-calculator") {
+    ensureMarketWatchLoaded();
+    updateLebanonCalculator();
+  }
 
 }
 
@@ -1288,6 +1303,7 @@ function updateFxDisplay(data) {
 
   updateFxConversion();
   setMarketStatus("", "");
+  updateLebanonCalculator();
 }
 
 function updateFxConversion() {
@@ -1447,6 +1463,7 @@ function updateCommodityDisplay(data) {
 
   commodityData = data;
   setCommodityStatus("", "");
+  updateLebanonCalculator();
 }
 
 async function fetchCommodities(forceRefresh) {
@@ -1502,5 +1519,382 @@ async function fetchCommodities(forceRefresh) {
   } finally {
     setCommodityLoading(false);
   }
+}
+
+
+
+/* ─── QR Code Generator ─────────────────────────────────────── */
+
+function initQRGenerator() {
+  const generateBtn = document.getElementById("generateQrBtn");
+  const downloadBtn = document.getElementById("downloadQrBtn");
+  const copyBtn = document.getElementById("copyQrTextBtn");
+  const input = document.getElementById("qrInput");
+  const canvas = document.getElementById("qrCanvas");
+  const wrap = document.getElementById("qrPreviewWrap");
+
+  if (!generateBtn) return;
+
+  generateBtn.addEventListener("click", async () => {
+    const text = input.value.trim();
+    if (!text) {
+      flashButton(generateBtn, "Enter text first");
+      return;
+    }
+    if (typeof QRCode === "undefined") {
+      flashButton(generateBtn, "QR library missing");
+      return;
+    }
+    try {
+      await QRCode.toCanvas(canvas, text, {
+        width: 240,
+        margin: 2,
+        color: { dark: "#0f172a", light: "#ffffff" },
+      });
+      wrap.classList.add("has-qr");
+      downloadBtn.disabled = false;
+    } catch {
+      flashButton(generateBtn, "Could not generate");
+    }
+  });
+
+  downloadBtn.addEventListener("click", () => {
+    if (!wrap.classList.contains("has-qr")) return;
+    const link = document.createElement("a");
+    link.download = "helpora-qrcode.png";
+    link.href = canvas.toDataURL("image/png");
+    link.click();
+    flashButton(downloadBtn, "Downloaded!");
+  });
+
+  copyBtn.addEventListener("click", () => {
+    const text = input.value.trim();
+    if (!text) {
+      flashButton(copyBtn, "Nothing to copy");
+      return;
+    }
+    copyToClipboard(text)
+      .then(() => flashButton(copyBtn, "Copied!"))
+      .catch(() => flashButton(copyBtn, "Copy failed"));
+  });
+}
+
+
+
+/* ─── Password Generator ────────────────────────────────────── */
+
+const PW_UPPER = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+const PW_LOWER = "abcdefghijklmnopqrstuvwxyz";
+const PW_NUMBERS = "0123456789";
+const PW_SYMBOLS = "!@#$%^&*()-_=+[]{}|;:,.<>?";
+
+function initPasswordGenerator() {
+  const lengthEl = document.getElementById("passwordLength");
+  const lengthVal = document.getElementById("passwordLengthVal");
+  const output = document.getElementById("passwordOutput");
+  const strengthEl = document.getElementById("passwordStrength");
+  const generateBtn = document.getElementById("generatePwBtn");
+  const copyBtn = document.getElementById("copyPwBtn");
+
+  if (!generateBtn) return;
+
+  lengthEl.addEventListener("input", () => {
+    lengthVal.textContent = lengthEl.value;
+  });
+
+  function buildCharset() {
+    let chars = "";
+    if (document.getElementById("pwUpper").checked) chars += PW_UPPER;
+    if (document.getElementById("pwLower").checked) chars += PW_LOWER;
+    if (document.getElementById("pwNumbers").checked) chars += PW_NUMBERS;
+    if (document.getElementById("pwSymbols").checked) chars += PW_SYMBOLS;
+    return chars;
+  }
+
+  function scorePassword(pw, opts) {
+    let score = 0;
+    if (pw.length >= 12) score++;
+    if (pw.length >= 16) score++;
+    if (opts.upper) score++;
+    if (opts.lower) score++;
+    if (opts.numbers) score++;
+    if (opts.symbols) score++;
+    return score;
+  }
+
+  function setStrength(pw) {
+    const opts = {
+      upper: document.getElementById("pwUpper").checked,
+      lower: document.getElementById("pwLower").checked,
+      numbers: document.getElementById("pwNumbers").checked,
+      symbols: document.getElementById("pwSymbols").checked,
+    };
+    const score = scorePassword(pw, opts);
+    strengthEl.className = "strength-badge";
+    if (score <= 2) {
+      strengthEl.textContent = "Weak";
+      strengthEl.classList.add("strength-weak");
+    } else if (score <= 4) {
+      strengthEl.textContent = "Good";
+      strengthEl.classList.add("strength-good");
+    } else {
+      strengthEl.textContent = "Strong";
+      strengthEl.classList.add("strength-strong");
+    }
+  }
+
+  generateBtn.addEventListener("click", () => {
+    const chars = buildCharset();
+    if (!chars) {
+      flashButton(generateBtn, "Select options");
+      return;
+    }
+    const len = parseInt(lengthEl.value, 10);
+    const arr = new Uint32Array(len);
+    crypto.getRandomValues(arr);
+    let pw = "";
+    for (let i = 0; i < len; i++) {
+      pw += chars[arr[i] % chars.length];
+    }
+    output.value = pw;
+    setStrength(pw);
+  });
+
+  copyBtn.addEventListener("click", () => {
+    if (!output.value) {
+      flashButton(copyBtn, "Generate first");
+      return;
+    }
+    copyToClipboard(output.value)
+      .then(() => flashButton(copyBtn, "Copied!"))
+      .catch(() => flashButton(copyBtn, "Copy failed"));
+  });
+}
+
+
+
+/* ─── Lebanon Price Calculator ──────────────────────────────── */
+
+const TROY_OZ_GRAMS = 31.1034768;
+
+function getLbpRate() {
+  if (fxRates?.LBP) return fxRates.LBP;
+  const cached = getCachedFxRates();
+  return cached?.rates?.LBP ?? null;
+}
+
+function getGoldSpotPrice() {
+  if (commodityData?.gold?.price != null) return commodityData.gold.price;
+  const cached = getCachedCommodities();
+  return cached?.gold?.price ?? null;
+}
+
+function updateLebanonCalculator() {
+  const rateEl = document.getElementById("lebanonRateDisplay");
+  const rate = getLbpRate();
+
+  if (rateEl) {
+    rateEl.textContent = rate
+      ? `LBP ${Math.round(rate).toLocaleString("en-US")}`
+      : "Not loaded — open Market Watch or refresh";
+  }
+
+  const usd = parseFloat(document.getElementById("usdToLbpInput")?.value);
+  const lbp = parseFloat(document.getElementById("lbpToUsdInput")?.value);
+  const lbpOut = document.getElementById("lbpResult");
+  const usdOut = document.getElementById("usdResult");
+
+  if (lbpOut) {
+    lbpOut.value = rate && !isNaN(usd) && usd >= 0
+      ? `LBP ${Math.round(usd * rate).toLocaleString("en-US")}`
+      : "";
+  }
+  if (usdOut) {
+    usdOut.value = rate && !isNaN(lbp) && lbp >= 0
+      ? `$${(lbp / rate).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
+      : "";
+  }
+
+  const goldPrice = getGoldSpotPrice();
+  const goldEl = document.getElementById("goldGramValue");
+  const goldNote = document.getElementById("goldGramNote");
+  if (goldEl) {
+    if (goldPrice != null) {
+      const perGram = goldPrice / TROY_OZ_GRAMS;
+      goldEl.textContent = `$${perGram.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+      if (goldNote) goldNote.textContent = "Estimate from live gold spot price (USD per troy oz ÷ 31.1 g).";
+    } else {
+      goldEl.textContent = "—";
+      if (goldNote) goldNote.textContent = "Open Market Watch first to load gold prices.";
+    }
+  }
+}
+
+function initLebanonCalculator() {
+  const refreshBtn = document.getElementById("refreshLebanonBtn");
+  const usdInput = document.getElementById("usdToLbpInput");
+  const lbpInput = document.getElementById("lbpToUsdInput");
+
+  if (!usdInput) return;
+
+  usdInput.addEventListener("input", updateLebanonCalculator);
+  lbpInput.addEventListener("input", updateLebanonCalculator);
+
+  if (refreshBtn) {
+    refreshBtn.addEventListener("click", () => {
+      ensureMarketWatchLoaded();
+      fetchFxRates(true);
+      fetchCommodities(true);
+      setTimeout(updateLebanonCalculator, 1500);
+    });
+  }
+
+  updateLebanonCalculator();
+}
+
+
+
+/* ─── Percentage Calculator ───────────────────────────────────── */
+
+function initPercentageCalculator() {
+  document.getElementById("calcPctOfBtn")?.addEventListener("click", () => {
+    const pct = parseFloat(document.getElementById("pctOfPercent").value);
+    const num = parseFloat(document.getElementById("pctOfNumber").value);
+    const card = document.getElementById("pctOfResult");
+    const valEl = card.querySelector(".result-value");
+    if (isNaN(pct) || isNaN(num)) {
+      valEl.textContent = "Enter valid numbers";
+      return;
+    }
+    valEl.textContent = (num * pct / 100).toLocaleString("en-US", { maximumFractionDigits: 2 });
+  });
+
+  document.getElementById("calcDiscountBtn")?.addEventListener("click", () => {
+    const original = parseFloat(document.getElementById("discountOriginal").value);
+    const pct = parseFloat(document.getElementById("discountPercent").value);
+    const card = document.getElementById("discountResult");
+    const valEl = card.querySelector(".result-value");
+    const noteEl = document.getElementById("discountSavings");
+    if (isNaN(original) || isNaN(pct)) {
+      valEl.textContent = "Enter valid numbers";
+      noteEl.textContent = "";
+      return;
+    }
+    const finalPrice = original * (1 - pct / 100);
+    const saved = original - finalPrice;
+    valEl.textContent = `$${finalPrice.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+    noteEl.textContent = `You save $${saved.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} (${pct}% off)`;
+  });
+
+  document.getElementById("calcChangeBtn")?.addEventListener("click", () => {
+    const original = parseFloat(document.getElementById("changeOriginal").value);
+    const pct = parseFloat(document.getElementById("changePercent").value);
+    const card = document.getElementById("changeResult");
+    const valEl = card.querySelector(".result-value");
+    const noteEl = document.getElementById("changeDiff");
+    if (isNaN(original) || isNaN(pct)) {
+      valEl.textContent = "Enter valid numbers";
+      noteEl.textContent = "";
+      return;
+    }
+    const newPrice = original * (1 + pct / 100);
+    const diff = newPrice - original;
+    valEl.textContent = `$${newPrice.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+    noteEl.textContent = diff >= 0
+      ? `+$${diff.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} increase`
+      : `-$${Math.abs(diff).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} decrease`;
+  });
+}
+
+
+
+/* ─── To-Do List ────────────────────────────────────────────── */
+
+const TODO_KEY = "helpora_todos";
+let todos = [];
+
+function loadTodos() {
+  try {
+    const raw = localStorage.getItem(TODO_KEY);
+    todos = raw ? JSON.parse(raw) : [];
+    if (!Array.isArray(todos)) todos = [];
+  } catch {
+    todos = [];
+  }
+}
+
+function saveTodos() {
+  try {
+    localStorage.setItem(TODO_KEY, JSON.stringify(todos));
+  } catch {
+    /* storage full */
+  }
+}
+
+function renderTodos() {
+  const list = document.getElementById("todoList");
+  const empty = document.getElementById("todoEmpty");
+  const countEl = document.getElementById("todoCount");
+  if (!list) return;
+
+  list.innerHTML = "";
+  todos.forEach((task) => {
+    const li = document.createElement("li");
+    li.className = "todo-item" + (task.done ? " done" : "");
+    li.innerHTML = `
+      <input type="checkbox" class="todo-check" ${task.done ? "checked" : ""} aria-label="Mark complete">
+      <span class="todo-text">${escapeHtml(task.text)}</span>
+      <button type="button" class="todo-delete" aria-label="Delete task">×</button>`;
+
+    li.querySelector(".todo-check").addEventListener("change", (e) => {
+      task.done = e.target.checked;
+      saveTodos();
+      renderTodos();
+    });
+    li.querySelector(".todo-delete").addEventListener("click", () => {
+      todos = todos.filter((t) => t.id !== task.id);
+      saveTodos();
+      renderTodos();
+    });
+    list.appendChild(li);
+  });
+
+  if (empty) empty.classList.toggle("hidden", todos.length > 0);
+  if (countEl) {
+    const done = todos.filter((t) => t.done).length;
+    countEl.textContent = todos.length
+      ? `${todos.length} task${todos.length !== 1 ? "s" : ""} · ${done} done`
+      : "0 tasks";
+  }
+}
+
+function initTodoList() {
+  const input = document.getElementById("todoInput");
+  const addBtn = document.getElementById("addTodoBtn");
+  const clearBtn = document.getElementById("clearDoneBtn");
+
+  if (!input) return;
+
+  loadTodos();
+  renderTodos();
+
+  function addTask() {
+    const text = input.value.trim();
+    if (!text) return;
+    todos.unshift({ id: Date.now(), text, done: false });
+    input.value = "";
+    saveTodos();
+    renderTodos();
+  }
+
+  addBtn.addEventListener("click", addTask);
+  input.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") addTask();
+  });
+  clearBtn.addEventListener("click", () => {
+    todos = todos.filter((t) => !t.done);
+    saveTodos();
+    renderTodos();
+  });
 }
 

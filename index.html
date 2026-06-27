@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Helpora offers free online tools for everyday life — text cleaner, study planner, unit converter, budget calculator, image resizer, and market watch. No login, no cost, works on any device.">
+  <meta name="description" content="Helpora offers 11+ free online tools — text cleaner, study planner, QR codes, passwords, Lebanon prices, and more. No login, works on any device.">
   <meta name="keywords" content="free online tools, text cleaner, study planner, unit converter, budget calculator, image resizer">
   <meta name="author" content="Helpora">
   <meta property="og:title" content="Helpora — Free Tools for Everyday Life">
@@ -51,8 +51,8 @@
           <span class="badge">100% free · No login needed</span>
           <h1>Free tools that make everyday life easier.</h1>
           <p class="hero-sub">
-            Helpora gives students, workers, parents, and everyone else simple,
-            powerful tools — right in your browser. No accounts. No hassle.
+            Helpora now offers 11 free tools for students, workers, parents, and everyday life —
+            right in your browser. No accounts. No hassle.
           </p>
           <div class="hero-actions">
             <a href="#tools" class="btn btn-primary btn-lg">Explore Tools</a>
@@ -68,9 +68,14 @@
             <li><span class="tool-dot"></span> Budget Calculator</li>
             <li><span class="tool-dot"></span> Image Resizer</li>
             <li><span class="tool-dot"></span> Market Watch</li>
+            <li><span class="tool-dot"></span> QR Code Generator</li>
+            <li><span class="tool-dot"></span> Password Generator</li>
+            <li><span class="tool-dot"></span> Lebanon Price Calculator</li>
+            <li><span class="tool-dot"></span> Percentage Calculator</li>
+            <li><span class="tool-dot"></span> To-Do List</li>
           </ul>
           <div class="hero-card-footer">
-            <span class="stat">6 tools</span>
+            <span class="stat">11 tools</span>
             <span class="stat-divider">·</span>
             <span class="stat">Always free</span>
           </div>
@@ -119,6 +124,31 @@
               <span class="tool-card-icon" aria-hidden="true">$</span>
               <span class="tool-card-name">Market Watch</span>
               <span class="tool-card-desc">Live currency rates</span>
+            </button>
+            <button class="tool-card" type="button" role="tab" aria-selected="false" aria-controls="qr-generator" data-tool="qr-generator" id="tab-qr-generator">
+              <span class="tool-card-icon" aria-hidden="true">▦</span>
+              <span class="tool-card-name">QR Generator</span>
+              <span class="tool-card-desc">Create QR codes</span>
+            </button>
+            <button class="tool-card" type="button" role="tab" aria-selected="false" aria-controls="password-generator" data-tool="password-generator" id="tab-password-generator">
+              <span class="tool-card-icon" aria-hidden="true">🔑</span>
+              <span class="tool-card-name">Password Generator</span>
+              <span class="tool-card-desc">Secure passwords</span>
+            </button>
+            <button class="tool-card" type="button" role="tab" aria-selected="false" aria-controls="lebanon-calculator" data-tool="lebanon-calculator" id="tab-lebanon-calculator">
+              <span class="tool-card-icon" aria-hidden="true">🇱🇧</span>
+              <span class="tool-card-name">Lebanon Prices</span>
+              <span class="tool-card-desc">USD, LBP &amp; gold</span>
+            </button>
+            <button class="tool-card" type="button" role="tab" aria-selected="false" aria-controls="percentage-calculator" data-tool="percentage-calculator" id="tab-percentage-calculator">
+              <span class="tool-card-icon" aria-hidden="true">%</span>
+              <span class="tool-card-name">Percentage Calc</span>
+              <span class="tool-card-desc">Discounts &amp; math</span>
+            </button>
+            <button class="tool-card" type="button" role="tab" aria-selected="false" aria-controls="todo-list" data-tool="todo-list" id="tab-todo-list">
+              <span class="tool-card-icon" aria-hidden="true">✓</span>
+              <span class="tool-card-name">To-Do List</span>
+              <span class="tool-card-desc">Tasks in browser</span>
             </button>
           </div>
 
@@ -432,6 +462,178 @@
               <p class="mw-disclaimer">This tool is for general information only. Rates can change and may not match local exchange shops.</p>
             </div>
 
+            <!-- QR Code Generator -->
+            <div class="tool-view" id="qr-generator" role="tabpanel" aria-labelledby="tab-qr-generator">
+              <h3>QR Code Generator</h3>
+              <p class="tool-desc">Turn any text or URL into a scannable QR code — generated entirely in your browser.</p>
+              <div class="field-group">
+                <label for="qrInput">Text or URL</label>
+                <textarea id="qrInput" rows="3" placeholder="https://helpora.com or any text..."></textarea>
+              </div>
+              <div class="btn-row">
+                <button class="btn btn-primary" type="button" id="generateQrBtn">Generate QR Code</button>
+                <button class="btn btn-secondary" type="button" id="downloadQrBtn" disabled>Download PNG</button>
+                <button class="btn btn-ghost" type="button" id="copyQrTextBtn">Copy text</button>
+              </div>
+              <div class="qr-preview-wrap glass" id="qrPreviewWrap">
+                <canvas id="qrCanvas" aria-label="Generated QR code"></canvas>
+                <div class="empty-state qr-empty" id="qrEmpty">
+                  <span class="empty-icon" aria-hidden="true">▦</span>
+                  <p><strong>No QR code yet</strong></p>
+                  <p class="empty-sub">Enter text or a URL above, then generate your code.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Password Generator -->
+            <div class="tool-view" id="password-generator" role="tabpanel" aria-labelledby="tab-password-generator">
+              <h3>Password Generator</h3>
+              <p class="tool-desc">Create strong random passwords with the character types you need.</p>
+              <div class="field-group">
+                <label for="passwordLength">Password length: <span id="passwordLengthVal">16</span></label>
+                <input type="range" id="passwordLength" min="8" max="64" value="16">
+              </div>
+              <div class="checkbox-group">
+                <label class="check-label"><input type="checkbox" id="pwUpper" checked> Uppercase (A–Z)</label>
+                <label class="check-label"><input type="checkbox" id="pwLower" checked> Lowercase (a–z)</label>
+                <label class="check-label"><input type="checkbox" id="pwNumbers" checked> Numbers (0–9)</label>
+                <label class="check-label"><input type="checkbox" id="pwSymbols" checked> Symbols (!@#$…)</label>
+              </div>
+              <div class="btn-row">
+                <button class="btn btn-primary" type="button" id="generatePwBtn">Generate Password</button>
+                <button class="btn btn-secondary" type="button" id="copyPwBtn">Copy password</button>
+              </div>
+              <div class="password-output-wrap">
+                <input type="text" id="passwordOutput" readonly placeholder="Your password will appear here..." aria-label="Generated password">
+                <span class="strength-badge" id="passwordStrength">—</span>
+              </div>
+            </div>
+
+            <!-- Lebanon Price Calculator -->
+            <div class="tool-view" id="lebanon-calculator" role="tabpanel" aria-labelledby="tab-lebanon-calculator">
+              <h3>Lebanon Price Calculator</h3>
+              <p class="tool-desc">Convert USD and LBP using live rates from Market Watch, plus a gold gram estimate.</p>
+              <p class="mw-lebanon-note">Lebanon exchange rates can vary between official and local market rates.</p>
+              <div class="rate-info-bar glass" id="lebanonRateInfo">
+                <span>USD → LBP rate: <strong id="lebanonRateDisplay">—</strong></span>
+                <button class="btn btn-secondary btn-compact" type="button" id="refreshLebanonBtn">Refresh rates</button>
+              </div>
+              <div class="calc-section">
+                <p class="btn-group-label">Currency conversion</p>
+                <div class="field-row">
+                  <div class="field-group">
+                    <label for="usdToLbpInput">USD amount</label>
+                    <input type="number" id="usdToLbpInput" min="0" step="any" placeholder="100">
+                  </div>
+                  <div class="field-group">
+                    <label for="lbpResult">In Lebanese Pounds</label>
+                    <input type="text" id="lbpResult" readonly placeholder="—">
+                  </div>
+                </div>
+                <div class="field-row">
+                  <div class="field-group">
+                    <label for="lbpToUsdInput">LBP amount</label>
+                    <input type="number" id="lbpToUsdInput" min="0" step="any" placeholder="8950000">
+                  </div>
+                  <div class="field-group">
+                    <label for="usdResult">In US Dollars</label>
+                    <input type="text" id="usdResult" readonly placeholder="—">
+                  </div>
+                </div>
+              </div>
+              <div class="result-box" id="goldGramResult">
+                <span class="result-label">Gold price per gram (estimate)</span>
+                <span class="result-value" id="goldGramValue">—</span>
+                <p class="result-note" id="goldGramNote">Based on live gold spot price from Market Watch when available.</p>
+              </div>
+            </div>
+
+            <!-- Percentage Calculator -->
+            <div class="tool-view" id="percentage-calculator" role="tabpanel" aria-labelledby="tab-percentage-calculator">
+              <h3>Percentage Calculator</h3>
+              <p class="tool-desc">Quick percentage math for shopping, finance, and everyday calculations.</p>
+
+              <div class="calc-section glass">
+                <h4 class="calc-section-title">What is X% of a number?</h4>
+                <div class="field-row">
+                  <div class="field-group">
+                    <label for="pctOfPercent">Percentage (%)</label>
+                    <input type="number" id="pctOfPercent" min="0" step="any" placeholder="15">
+                  </div>
+                  <div class="field-group">
+                    <label for="pctOfNumber">Of number</label>
+                    <input type="number" id="pctOfNumber" min="0" step="any" placeholder="200">
+                  </div>
+                </div>
+                <button class="btn btn-primary btn-compact" type="button" id="calcPctOfBtn">Calculate</button>
+                <div class="mini-result-card" id="pctOfResult">
+                  <span class="result-label">Result</span>
+                  <span class="result-value">—</span>
+                </div>
+              </div>
+
+              <div class="calc-section glass">
+                <h4 class="calc-section-title">Discount price</h4>
+                <div class="field-row">
+                  <div class="field-group">
+                    <label for="discountOriginal">Original price</label>
+                    <input type="number" id="discountOriginal" min="0" step="any" placeholder="100">
+                  </div>
+                  <div class="field-group">
+                    <label for="discountPercent">Discount (%)</label>
+                    <input type="number" id="discountPercent" min="0" max="100" step="any" placeholder="20">
+                  </div>
+                </div>
+                <button class="btn btn-primary btn-compact" type="button" id="calcDiscountBtn">Calculate</button>
+                <div class="mini-result-card success-card" id="discountResult">
+                  <span class="result-label">You pay</span>
+                  <span class="result-value">—</span>
+                  <p class="result-note" id="discountSavings"></p>
+                </div>
+              </div>
+
+              <div class="calc-section glass">
+                <h4 class="calc-section-title">Price increase or decrease</h4>
+                <div class="field-row">
+                  <div class="field-group">
+                    <label for="changeOriginal">Original price</label>
+                    <input type="number" id="changeOriginal" min="0" step="any" placeholder="50">
+                  </div>
+                  <div class="field-group">
+                    <label for="changePercent">Change (%)</label>
+                    <input type="number" id="changePercent" step="any" placeholder="10">
+                  </div>
+                </div>
+                <p class="field-hint">Use a negative value for a decrease (e.g. -10).</p>
+                <button class="btn btn-primary btn-compact" type="button" id="calcChangeBtn">Calculate</button>
+                <div class="mini-result-card" id="changeResult">
+                  <span class="result-label">New price</span>
+                  <span class="result-value">—</span>
+                  <p class="result-note" id="changeDiff"></p>
+                </div>
+              </div>
+            </div>
+
+            <!-- To-Do List -->
+            <div class="tool-view" id="todo-list" role="tabpanel" aria-labelledby="tab-todo-list">
+              <h3>To-Do List</h3>
+              <p class="tool-desc">Add tasks, mark them done, and keep your list saved in this browser — no login needed.</p>
+              <div class="todo-input-row">
+                <input type="text" id="todoInput" placeholder="Add a new task..." autocomplete="off" aria-label="New task">
+                <button class="btn btn-primary" type="button" id="addTodoBtn">Add task</button>
+              </div>
+              <ul class="todo-list" id="todoList" aria-live="polite"></ul>
+              <div class="empty-state" id="todoEmpty">
+                <span class="empty-icon" aria-hidden="true">✓</span>
+                <p><strong>No tasks yet</strong></p>
+                <p class="empty-sub">Add your first task above — it saves automatically on this device.</p>
+              </div>
+              <div class="todo-footer">
+                <span class="field-hint" id="todoCount">0 tasks</span>
+                <button class="btn btn-ghost btn-compact" type="button" id="clearDoneBtn">Clear completed</button>
+              </div>
+            </div>
+
           </div>
         </div>
       </div>
@@ -470,7 +672,7 @@
           <div class="step-card glass">
             <span class="step-num">01</span>
             <h3>Choose a tool</h3>
-            <p>Pick from six free tools built for real everyday tasks.</p>
+            <p>Pick from eleven free tools built for real everyday tasks.</p>
           </div>
           <div class="step-card glass">
             <span class="step-num">02</span>
@@ -581,12 +783,21 @@
         <a href="#tools" data-tool-link="image-resizer">Image Resizer</a>
         <a href="#tools" data-tool-link="market-watch">Market Watch</a>
       </div>
+      <div class="footer-links">
+        <h4>More Tools</h4>
+        <a href="#tools" data-tool-link="qr-generator">QR Generator</a>
+        <a href="#tools" data-tool-link="password-generator">Password Generator</a>
+        <a href="#tools" data-tool-link="lebanon-calculator">Lebanon Prices</a>
+        <a href="#tools" data-tool-link="percentage-calculator">Percentage Calculator</a>
+        <a href="#tools" data-tool-link="todo-list">To-Do List</a>
+      </div>
     </div>
     <div class="container footer-bottom">
       <p>&copy; 2026 Helpora. All rights reserved.</p>
     </div>
   </footer>
 
+  <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.4/build/qrcode.min.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
